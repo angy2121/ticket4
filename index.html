@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+
+<body>
+    <div class="card">
+        <h3>Shipping</h3>
+
+        <input type="number" id="weight" placeholder="Peso"><br><br>
+        <label><input type="checkbox" id="intl"> Internacional</label><br>
+        <label><input type="checkbox" id="urgent"> Urgente</label><br><br>
+
+        <button onclick="evaluar()">Evaluar</button>
+        <p id="res"></p>
+    </div>
+
+    <script>
+        function evaluar() {
+            let weight = document.getElementById("weight").value;
+            let intl = document.getElementById("intl").checked;
+            let urgent = document.getElementById("urgent").checked;
+
+            let extra = false;
+            let type = "standard";
+
+            if (weight > 10) {
+                extra = true;
+            }
+
+            if (intl) {
+                type = "international";
+            }
+
+            if (urgent) {
+                type = "priority";
+            }
+
+            document.getElementById("res").innerText =
+                "Tipo: " + type + " | Extra: " + extra;
+        }
+    </script>
+    <script src="js/index.js"></script>
+</body>
+
+</html>
